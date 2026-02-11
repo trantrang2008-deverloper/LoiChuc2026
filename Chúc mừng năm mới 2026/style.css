@@ -1,0 +1,343 @@
+:root {
+  --red: #c0392b;
+  --gold: #f5c518;
+  --gold2: #e0a800;
+  --cream: #fff8e7;
+  --dark: #1a0000;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(
+    ellipse at top,
+    #3d0000 0%,
+    #110000 60%,
+    #000 100%
+  );
+  font-family: "Noto Serif", serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+#stars-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#fireworks-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lanterns-row {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  z-index: 2;
+  pointer-events: none;
+}
+.lantern-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: sway 4s ease-in-out infinite;
+}
+.lantern-wrap:nth-child(2n) {
+  animation-delay: -0.8s;
+}
+.lantern-wrap:nth-child(3n) {
+  animation-delay: -1.6s;
+}
+.lantern-wrap:nth-child(4n) {
+  animation-delay: -2.4s;
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+.lantern-string {
+  width: 2px;
+  height: 50px;
+  background: linear-gradient(#7a5c2c, #c8993a);
+}
+.lantern-body {
+  width: 44px;
+  height: 66px;
+  background: radial-gradient(
+    ellipse at 35% 35%,
+    #ff9900 0%,
+    #cc2200 60%,
+    #880000 100%
+  );
+  border-radius: 46% 46% 50% 50% / 38% 38% 62% 62%;
+  position: relative;
+  box-shadow:
+    0 0 18px 6px rgba(255, 140, 0, 0.55),
+    0 0 40px 12px rgba(200, 40, 0, 0.3);
+}
+.lantern-body::before,
+.lantern-body::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+}
+.lantern-body::before {
+  width: 10px;
+  height: 28px;
+  top: 14px;
+  left: 9px;
+}
+.lantern-body::after {
+  width: 6px;
+  height: 18px;
+  top: 18px;
+  left: 22px;
+}
+.lantern-char {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffe87a;
+  text-shadow: 0 0 6px rgba(255, 220, 0, 0.8);
+  font-family: serif;
+}
+.lantern-tassel {
+  width: 2px;
+  height: 28px;
+  background: linear-gradient(#c8993a, transparent);
+}
+.lantern-tassel::after {
+  content: "";
+  display: block;
+  margin: 0 auto;
+  width: 8px;
+  height: 8px;
+  background: #f5c518;
+  border-radius: 50%;
+  margin-top: 2px;
+  margin-left: -3px;
+}
+
+.page-wrap {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 130px 24px 80px;
+  text-align: center;
+}
+
+.divider {
+  color: var(--gold);
+  font-size: 1.1rem;
+  letter-spacing: 0.3em;
+  opacity: 0.75;
+  margin: 10px 0;
+  user-select: none;
+}
+
+.year-badge {
+  font-family: "IM Fell English SC", serif;
+  font-size: clamp(3.5rem, 12vw, 8rem);
+  color: var(--gold);
+  line-height: 1;
+  text-shadow:
+    0 0 12px rgba(245, 197, 24, 0.7),
+    0 0 40px rgba(245, 197, 24, 0.4),
+    3px 3px 0 #8b1a1a;
+  animation: pulse-glow 2.4s ease-in-out infinite;
+  letter-spacing: 0.04em;
+}
+@keyframes pulse-glow {
+  0%,
+  100% {
+    text-shadow:
+      0 0 12px rgba(245, 197, 24, 0.7),
+      0 0 40px rgba(245, 197, 24, 0.4),
+      3px 3px 0 #8b1a1a;
+  }
+  50% {
+    text-shadow:
+      0 0 24px rgba(245, 197, 24, 1),
+      0 0 70px rgba(245, 197, 24, 0.7),
+      3px 3px 0 #8b1a1a;
+  }
+}
+
+.headline {
+  font-family: "IM Fell English SC", serif;
+  font-size: clamp(1.3rem, 4vw, 2.2rem);
+  color: var(--cream);
+  letter-spacing: 0.15em;
+  text-shadow: 0 0 14px rgba(255, 200, 80, 0.5);
+  margin: 8px 0 4px;
+}
+.sub-headline {
+  font-size: clamp(0.85rem, 2.5vw, 1.05rem);
+  color: #e0b06a;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.card {
+  margin-top: 36px;
+  background: rgba(80, 0, 0, 0.55);
+  border: 1px solid rgba(245, 197, 24, 0.35);
+  border-radius: 16px;
+  padding: 36px 40px;
+  max-width: 700px;
+  width: 100%;
+  backdrop-filter: blur(6px);
+  box-shadow:
+    0 0 0 1px rgba(245, 197, 24, 0.1),
+    0 8px 40px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.card-title {
+  font-family: "IM Fell English SC", serif;
+  font-size: 1.3rem;
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  margin-bottom: 20px;
+}
+
+/* Wishes list */
+.wishes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.wish {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(18px);
+  animation: rise-in 0.6s ease forwards;
+}
+.wish:nth-child(1) {
+  animation-delay: 0.3s;
+}
+.wish:nth-child(2) {
+  animation-delay: 0.55s;
+}
+.wish:nth-child(3) {
+  animation-delay: 0.8s;
+}
+.wish:nth-child(4) {
+  animation-delay: 1.05s;
+}
+.wish:nth-child(5) {
+  animation-delay: 1.3s;
+}
+.wish:nth-child(6) {
+  animation-delay: 1.55s;
+}
+@keyframes rise-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.wish-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(255, 200, 0, 0.7));
+}
+.wish-text strong {
+  display: block;
+  color: var(--gold);
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+}
+.wish-text span {
+  color: #f0d8a8;
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.poem-wrap {
+  margin-top: 36px;
+  max-width: 600px;
+  width: 100%;
+}
+.poem {
+  color: #f2d48b;
+  font-style: italic;
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
+  line-height: 2;
+  border-left: 3px solid var(--gold);
+  padding-left: 20px;
+  text-align: left;
+  opacity: 0;
+  animation: rise-in 0.8s 2s ease forwards;
+}
+.poem-author {
+  text-align: right;
+  margin-top: 8px;
+  color: #e0a800;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  opacity: 0;
+  animation: rise-in 0.6s 2.4s ease forwards;
+}
+
+.snake-deco {
+  font-size: clamp(3rem, 8vw, 5rem);
+  margin: 28px 0 0;
+  filter: drop-shadow(0 0 12px rgba(255, 200, 0, 0.6));
+  animation: bob 3s ease-in-out infinite;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.06);
+  }
+}
+
+.footer {
+  margin-top: 56px;
+  color: rgba(255, 200, 80, 0.4);
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 24px 20px;
+  }
+}
